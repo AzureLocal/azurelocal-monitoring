@@ -7,7 +7,7 @@ export default defineConfig({
   description: "Governed centrally by HCS Platform Engineering standards",
   themeConfig: {
     nav: [{"link":"/","text":"Home"},{"link":"/getting-started","text":"Getting Started"},{"link":"/roadmap","text":"Roadmap"},{"link":"/contributing","text":"Contributing"}],
-    sidebar: [{"link":"/","text":"Home"},{"link":"/getting-started","text":"Getting Started"},{"link":"/roadmap","text":"Roadmap"},{"link":"/contributing","text":"Contributing"}],
+    sidebar: [{"link":"/","text":"Home"},{"link":"/getting-started","text":"Getting Started"},{"link":"/install-azure-local-workbook","text":"Install the Azure Local workbook"},{"link":"/roadmap","text":"Roadmap"},{"link":"/contributing","text":"Contributing"}],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/AzureLocal/azurelocal-monitoring' }
     ],

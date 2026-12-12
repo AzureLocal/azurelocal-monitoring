@@ -9,6 +9,7 @@ Azure Monitor, Prometheus/Grafana, and log aggregation for Azure Local clusters 
 ## Documentation
 
 - [Getting Started](getting-started.md)
+- [Install the Azure Local workbook](install-azure-local-workbook.md)
 - [Roadmap](roadmap.md)
 - [Contributing](contributing.md)
 
