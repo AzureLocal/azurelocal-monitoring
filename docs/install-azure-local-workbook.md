@@ -27,7 +27,7 @@ Portal steps:
 
 1. In the Azure portal open the Azure Local cluster resource.
 2. Under **Capabilities** select **Insights**, then **Get Started**.
-3. Pick the existing DCR or accept the default, and pick the workspace. Select **Enable**.
+3. On **Insights configuration**, pick an existing DCR or accept the one Insights creates, then select **Set up**. You land on the **Extensions** page, where the agent install status shows; Azure Monitor Agent is installed on all nodes for you.
 4. Open **Insights** again to view the workbook. For several clusters use **Azure Monitor > Insights hub > Azure Local**.
 5. Optional feature workbooks: **Insights > Overview** tab, select a feature (for example ReFS deduplication and compression), then **Enable**. This adds counters and event channels to the DCR.
 
@@ -182,3 +182,19 @@ Perf | where TimeGenerated > ago(30m) | summarize count() by ObjectName
 - [Monitor Azure Local features with Insights](https://learn.microsoft.com/azure/azure-local/manage/monitor-features)
 - [Azure Local LENS Workbook repo](https://github.com/Azure/AzureLocal-LENS-Workbook)
 - [Azure Monitor pricing](https://azure.microsoft.com/pricing/details/monitor/)
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| Insights shows a blank Workbooks page | Insights was enabled less than an hour ago (wait up to one hour for the agent to gather data), or the DCR lacks the two event channels and five performance counters. Fix the DCR, or select **Update** on the Insights tile when it shows **Needs update** |
+| Insights tile shows **Needs update** | The DCR was changed, a health event was removed, or one of the five counters was deleted from the workspace. Open the tile and select **Update** |
+| LENS Capacity and Performance tabs are empty | Those tabs need AMA, a workspace and the LENS DCR. Run the verify query below; no `Perf` rows means the DCR is not associated with the machines |
+| LENS Instances, System Health or Update Progress are empty | Those tabs read Azure Resource Graph. Check you have Reader on the subscriptions that hold the clusters |
+| Two DCRs duplicate data and cost | Insights and LENS both collect performance counters. Review the overlap guidance in the LENS repo before running both |
+| The script throws "Azure CLI not found" or a parameter error | Install Azure CLI and run `az login`; set the three environment variables or pass the parameters |
+| Re-running the script created a second workbook | The workbook ID is derived from subscription, resource group and display name. Changing any of those makes a new workbook |
+
+## What this repository contains today
+
+This repository does not yet ship deployable code. `src/`, `scripts/` and `tests/` hold only `.gitkeep` placeholders. The only working content is this page (portal steps and a copy-paste PowerShell script for the community LENS workbook) and the example variable file `config/variables.example.yml` with its schema. See the [Roadmap](roadmap.md) for what is planned.

@@ -15,5 +15,5 @@
 ## Completed
 
 - [x] Initial placeholder structure
-- [x] MkDocs documentation site
-- [x] GitHub Actions CI/CD workflows
+- [x] VitePress documentation site (the earlier MkDocs config is archived in `archive/mkdocs`)
+- [x] CI pipeline reference (`azure-pipelines.yml`; the GitHub Actions workflows are archived)

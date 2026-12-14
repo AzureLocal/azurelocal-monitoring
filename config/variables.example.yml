@@ -19,5 +19,5 @@ subscription:
 # Security — Key Vault
 # -----------------------------------------------------------------------------
 security:
-  key_vault_name: "kv-iic-platform"
-  key_vault_resource_group: "rg-iic-mgmt-eus-01"
+  key_vault_name: "kv-example-monitoring"
+  key_vault_resource_group: "rg-example-mgmt"
